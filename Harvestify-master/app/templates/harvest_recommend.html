@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+  html body {
+    background-color: rgb(206, 206, 228);
+  }
+</style>
+
+<br /><br />
+<h2 style="text-align: center; margin: 0px; color: black">
+  <b>Smart Harvest Recommendation</b>
+</h2>
+<br /><br />
+
+<div style="
+    width: 350px;
+    height: 50rem;
+    margin: 0 auto;
+    color: black;
+    border-radius: 25px;
+    padding: 10px 10px;
+    font-weight: bold;
+">
+
+  <form method="POST" enctype="multipart/form-data">
+    <label for="city">Enter City:</label>
+    <input type="text" name="city" class="form-control" required>
+    <br>
+
+    <label for="file">Upload Leaf Image:</label>
+    <input type="file" name="file" class="form-control-file" id="inputfile" onchange="preview_image(event)" required>
+    <br>
+
+    <img id="output-image" class="rounded mx-auto d-block" />
+    <br>
+
+    <button type="submit" class="btn btn-lg btn-primary btn-block">Submit</button>
+  </form>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="mt-4">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+</div>
+
+<script type="text/javascript">
+  function preview_image(event) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var output = document.getElementById('output-image');
+      output.src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+  }
+</script>
+
+{% endblock %}

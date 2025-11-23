@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="text-center">Edit Crop</h2>
+    
+    <form method="POST" class="mt-4">
+        <div class="form-group">
+            <label>Farmer Name</label>
+            <input type="text" name="farmer_name" value="{{ crop[1] }}" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Crop Name</label>
+            <input type="text" name="crop_name" value="{{ crop[2] }}" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Price (₹/kg)</label>
+            <input type="number" name="price" value="{{ crop[3] }}" class="form-control" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label>Quantity (kg)</label>
+            <input type="number" name="quantity" value="{{ crop[4] }}" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <a href="{{ url_for('available_crops') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

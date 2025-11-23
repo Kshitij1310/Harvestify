@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+  body {
+    background-color: #f4f4f4;
+  }
+
+  .container {
+    background-color: #fff;
+    padding: 25px 40px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 50px auto;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    color: #2e7d32;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  p {
+    font-size: 18px;
+    margin: 10px 0;
+  }
+
+  hr {
+    margin: 20px 0;
+    border: 1px solid #ccc;
+  }
+
+  .recommendation {
+    background-color: #e8f5e9;
+    padding: 15px;
+    border-left: 5px solid #388e3c;
+    border-radius: 8px;
+  }
+</style>
+
+<div class="container">
+  <h2>Harvest Result</h2>
+
+  <p><strong>Disease Detected:</strong> {{ plant_disease }} ({{ confidence }}%)</p>
+  <p><strong>City:</strong> {{ city }}</p>
+  <p><strong>Temperature:</strong> {{ temp }}°C</p>
+  <p><strong>Humidity:</strong> {{ humidity }}%</p>
+
+  <hr>
+
+  <div class="recommendation">
+    <p><strong>Recommendation:</strong><br>{{ recommendation }}</p>
+  </div>
+</div>
+
+{% endblock %}
